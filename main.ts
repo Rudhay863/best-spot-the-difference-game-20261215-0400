@@ -1,3 +1,6 @@
+// Twinlight entrypoint: hands in the three-postcard spot-the-difference game in game/
+// (harbour, bakery street, observatory garden) with its four screenshots, and writes the
+// dossier the judge reads. The game itself is plain static files with no network request.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
