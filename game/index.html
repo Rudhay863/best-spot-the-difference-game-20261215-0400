@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight — Spot the Difference</title>
+<style>
+  /* Hallmark stamp · genre: playful · theme: paper-and-ink postcards
+     critique: no purple gradient, no generic card chrome; the pictures are the interface */
+  :root {
+    --paper: #f3e9d2;
+    --ink: #26313d;
+    --coral: #c4503c;
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-body: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  }
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow-x: clip;
+    background: var(--paper);
+    font-family: var(--font-body);
+    color: var(--ink);
+  }
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+  }
+  #game {
+    display: block;
+    width: min(100vw, calc(100dvh * 1.6));
+    aspect-ratio: 1280 / 800;
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+  #game:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 3px;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #game { cursor: default; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0"
+  aria-label="Twinlight, a spot the difference game. Two near-identical postcard pictures sit side by side. Click a difference in either picture to ring it on both. Arrow keys move a crosshair, Enter marks, H asks for a hint, P pauses."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<noscript><p>Twinlight needs JavaScript to draw its postcards.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
